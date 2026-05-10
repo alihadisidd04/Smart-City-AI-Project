@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityMind — Intelligent City Management System</title>
+<meta name="description" content="3D Smart City AI Simulation with CSP Layout, MST Roads, GA Ambulance, A* Routing, ML Crime Prediction">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1><span class="logo-icon">🏗️</span> CityMind</h1>
+    <div class="subtitle">Intelligent City Management OS</div>
+  </div>
+  <div class="sidebar-body">
+    <!-- Controls -->
+    <div class="panel">
+      <div class="panel-header">⚡ Simulation Controls</div>
+      <div class="panel-body">
+        <div class="step-badge" id="stepBadge">Step 0 / 20</div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnInit" onclick="apiInit()">🚀 Initialize City</button>
+          <button class="btn btn-success" id="btnStep" onclick="apiStep()" disabled>▶ Step</button>
+          <button class="btn btn-warning" id="btnSimulate" onclick="apiSimulate()" disabled>⏩ Run All</button>
+          <button class="btn btn-danger" id="btnReset" onclick="apiReset()">🔄 Reset</button>
+        </div>
+      </div>
+    </div>
+    <!-- View Modes -->
+    <div class="panel">
+      <div class="panel-header">👁️ View Mode</div>
+      <div class="panel-body">
+        <div class="view-toggles" id="viewToggles">
+          <button class="view-toggle active" data-view="all" onclick="setView('all')"><span class="dot" style="background:#6366f1"></span>🏙️ Standard View</button>
+          <button class="view-toggle" data-view="roads" onclick="setView('roads')"><span class="dot" style="background:#334155"></span>🛣️ Road Network</button>
+          <button class="view-toggle" data-view="ambulance" onclick="setView('ambulance')"><span class="dot" style="background:#ec4899"></span>🚑 Ambulance Coverage</button>
+          <button class="view-toggle" data-view="crime" onclick="setView('crime')"><span class="dot" style="background:#ef4444"></span>🔥 Crime Heatmap</button>
+          <button class="view-toggle" data-view="emergency" onclick="setView('emergency')"><span class="dot" style="background:#06b6d4"></span>🚨 Emergency Routes</button>
+        </div>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div class="panel" id="statsPanel" style="display:none">
+      <div class="panel-header">📊 Statistics</div>
+      <div class="panel-body">
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-label">Nodes</div><div class="stat-value info" id="statNodes">0</div></div>
+          <div class="stat-item"><div class="stat-label">Roads</div><div class="stat-value" id="statRoads">0</div></div>
+          <div class="stat-item"><div class="stat-label">Blocked</div><div class="stat-value danger" id="statBlocked">0</div></div>
+          <div class="stat-item"><div class="stat-label">Ambulances</div><div class="stat-value warning" id="statAmb">0</div></div>
+        </div>
+        <div style="margin-top:10px">
+          <div class="stat-label" style="margin-bottom:6px">Risk Distribution</div>
+          <div style="display:flex;gap:8px">
+            <span style="font-size:11px;color:#ef4444">🔴 High: <b id="riskHigh">0</b></span>
+            <span style="font-size:11px;color:#f59e0b">🟡 Med: <b id="riskMed">0</b></span>
+            <span style="font-size:11px;color:#10b981">🟢 Low: <b id="riskLow">0</b></span>
+          </div>
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--cm-text-secondary)">🚔 Police: <b id="statPolice">0</b> | 🏥 Rescued: <b id="statRescued">0</b></div>
+      </div>
+    </div>
+    <!-- Legend -->
+    <div class="panel">
+      <div class="panel-header">🎨 Building Types</div>
+      <div class="panel-body">
+        <div class="legend">
+          <div class="legend-item"><span class="legend-color" style="background:#6366f1"></span>Residential</div>
+          <div class="legend-item"><span class="legend-color" style="background:#ef4444"></span>Hospital</div>
+          <div class="legend-item"><span class="legend-color" style="background:#3b82f6"></span>School</div>
+          <div class="legend-item"><span class="legend-color" style="background:#f59e0b"></span>Industrial</div>
+          <div class="legend-item"><span class="legend-color" style="background:#8b5cf6"></span>Power Plant</div>
+          <div class="legend-item"><span class="legend-color" style="background:#ec4899"></span>Amb. Depot</div>
+        </div>
+      </div>
+    </div>
+    <!-- Event Log -->
+    <div class="panel" id="logPanel" style="display:none">
+      <div class="panel-header">📜 Event Log</div>
+      <div class="panel-body" style="padding:8px 10px"><div class="event-log" id="eventLog"></div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- 3D Canvas -->
+<main class="canvas-container" id="canvasContainer">
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">CityMind System</div>
+    <div class="loading-subtext">Press "Initialize City" to begin</div>
+  </div>
+  <!-- Tooltip -->
+  <div class="tooltip-overlay" id="tooltip" style="display:none"></div>
+  <!-- Status bar -->
+  <div class="status-bar" id="statusBar" style="display:none">
+    <span class="status-dot"></span>
+    <span>CityMind Active</span>
+    <span id="sbStep">Step 0/20</span>
+    <span id="sbNodes">Nodes: 0</span>
+    <span id="sbRoads">Roads: 0</span>
+    <span id="sbBlocked">Blocked: 0</span>
+  </div>
+</main>
+
+<script type="module" src="/static/city3d.js"></script>
+</body>
+</html>
