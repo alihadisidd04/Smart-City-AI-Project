@@ -1,31 +1,3 @@
-"""
-Challenge 4: Emergency Routing Under Changing Conditions
-=========================================================
-
-Algorithm:  A* Search with Dynamic Replanning
-
-Justification:
-  A* is the gold standard for shortest-path search in grid-based graphs.
-  With an admissible and consistent heuristic (Manhattan distance on a
-  4-connected grid), A* guarantees finding the shortest path.
-  When a road is blocked mid-journey, we re-run A* from the current position
-  — this is simpler and more robust than D* Lite for our grid size.
-
-Heuristic:  Manhattan distance
-  - Admissible: never overestimates (each step covers at most 1 grid unit)
-  - Consistent: h(n) ≤ cost(n,n') + h(n')
-  These properties guarantee optimality.
-
-Alternative considered — Dijkstra's algorithm:
-  Dijkstra is optimal but does not use a heuristic, making it explore many
-  more nodes.  A* with Manhattan distance focuses the search toward the goal
-  and is strictly faster in practice for grid pathfinding.
-
-Features:
-  - Visits all trapped civilians in sequence
-  - Immediate replanning when roads are blocked
-  - Supports weighted edges (crime risk multiplier from Challenge 5)
-"""
 
 import heapq
 import math

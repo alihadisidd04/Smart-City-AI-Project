@@ -1,45 +1,3 @@
-"""
-Challenge 5: Crime Risk Prediction and Integration
-====================================================
-
-Pipeline:
-  1. K-Means Clustering (Unsupervised Learning)
-     - Groups neighborhoods by population density & industrial proximity
-     - No pre-labeled data required
-     
-  2. Synthetic Crime Dataset Generation
-     - Assigns crime incident rates based on node properties
-     - Factors: population density, location type, industrial proximity
-     
-  3. Decision Tree Classification (Supervised Learning)
-     - Trained on synthetic data to predict High/Medium/Low risk
-     - Predictions fed back into the shared city graph
-
-  4. Integration: risk levels become cost multipliers for pathfinding
-     and ambulance placement
-
-Algorithm Justifications:
-
-  K-Means (Step 1):
-    Unsupervised clustering is appropriate because we have no labeled data
-    about neighborhood types.  K-Means partitions data into K clusters by
-    minimizing within-cluster variance — simple, fast, and interpretable.
-    Alternative: DBSCAN — density-based, doesn't require K, but K=3 is
-    natural for our risk categories.
-
-  Decision Tree (Step 3):
-    Supervised classification is appropriate because we now have labeled
-    training data (from our synthetic generator).  Decision trees are
-    highly interpretable (important for city planners), handle mixed
-    feature types well, and don't require feature scaling.
-    Alternative: Random Forest — more accurate but less interpretable
-    and harder to explain in a viva.
-
-Why they're different:
-  Step 1 is UNSUPERVISED — we discover patterns without labels.
-  Step 3 is SUPERVISED — we train a model on labeled examples to predict
-  categories for new data.
-"""
 
 import random
 import math
@@ -60,7 +18,6 @@ class CrimeRiskPredictor:
         self.tree = None  # Decision tree model
 
     def solve(self):
-        """Run the full crime prediction pipeline."""
         self.graph.log_event("═══ Challenge 5: Crime Risk Prediction ═══")
 
         # Step 1: Extract features

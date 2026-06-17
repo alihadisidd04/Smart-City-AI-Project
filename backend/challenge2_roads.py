@@ -1,20 +1,4 @@
 """
-Challenge 2: Road Network Optimization
-========================================
-
-Algorithm:  Kruskal's Minimum Spanning Tree + Augmentation for Redundancy
-
-Justification:
-  The core problem is to connect all locations with minimum total road cost
-  — a textbook Minimum Spanning Tree problem.  Kruskal's algorithm is optimal
-  and runs in O(E log E) time.  After building the MST, we augment it to
-  guarantee at least 2 edge-disjoint paths between the Primary Hospital and
-  the Ambulance Depot (critical safety requirement).
-
-Alternative considered — Prim's algorithm:
-  Prim's also produces an optimal MST, but Kruskal's is easier to implement
-  with Union-Find and naturally handles the edge-based augmentation step.
-
 Edge costs:
   - Standard road: 1.0
   - Road through residential zone: 0.8

@@ -1,22 +1,4 @@
 """
-Challenge 1: City Layout Planning — Constraint Satisfaction Problem (CSP)
-=========================================================================
-
-Algorithm:  Backtracking Search with Forward Checking + MRV Heuristic
-             Fall-back: Min-Conflicts Local Search for infeasible instances
-
-Justification:
-  This is a classic CSP: assign a location type (value) to each grid cell
-  (variable) subject to hard constraints.  Backtracking with forward checking
-  prunes the search tree efficiently, and the Minimum Remaining Values (MRV)
-  heuristic chooses the most constrained variable first — dramatically cutting
-  the average branching factor.
-
-Alternative considered — Genetic Algorithm:
-  A GA could explore layouts, but it offers no guarantee of constraint
-  satisfaction and struggles with hard constraints (adjacency rules).
-  Backtracking naturally respects hard constraints and can prove infeasibility.
-
 Constraints implemented:
   C1. Industrial zones cannot be adjacent (4-connected) to Schools or Hospitals.
   C2. Every Residential area must be within 3 road hops of >=1 Hospital.

@@ -1,19 +1,3 @@
-"""
-CityMind - 20-Step Simulation Orchestrator
-============================================
-
-Integrates all five challenges into a unified simulation:
-  Step 0:   City layout (Ch.1), road network (Ch.2), crime prediction (Ch.5)
-  Step 0:   Initial ambulance placement (Ch.3)
-  Steps 1-20: Dynamic events — flooding, emergency routing, re-evaluation
-
-At each simulation step:
-  1. Possibly block a random road (flooding event)
-  2. Possibly unblock a previously blocked road
-  3. Trigger emergency routing if civilians are trapped (Ch.4)
-  4. Re-evaluate ambulance placement when risk weights shift (Ch.3)
-  5. Log all events to the shared event log
-"""
 
 import random
 from challenge1_layout import CityLayoutCSP

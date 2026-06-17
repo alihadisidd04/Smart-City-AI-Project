@@ -1,21 +1,4 @@
 """
-Challenge 3: Ambulance Placement — Genetic Algorithm
-=====================================================
-
-Algorithm:  Genetic Algorithm (GA) with Tournament Selection
-
-Justification:
-  The problem asks to place K=3 ambulances to minimize the worst-case response
-  time (minimax objective).  The search space is C(N, 3) — for a 10×10 grid
-  that is C(100,3) = 161,700 combinations.  Exhaustive search is feasible for
-  small grids but the GA scales gracefully to larger grids and incorporates
-  dynamic cost functions (crime risk, blocked roads) naturally through its
-  fitness evaluation.
-
-Alternative considered — Exhaustive / Brute Force:
-  Works for small grids but doesn't scale.  GA provides near-optimal solutions
-  in polynomial time and can be re-run efficiently when the graph changes.
-
 GA parameters:
   - Population size: 60
   - Generations:     100
